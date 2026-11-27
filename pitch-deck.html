@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>qordrz Voice POS — Pitch Deck</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+  @page { size: landscape; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', system-ui, sans-serif; background: #fff; color: #0f172a; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  .slide {
+    width: 100vw; height: 100vh;
+    padding: 60px 80px;
+    display: flex; flex-direction: column; justify-content: center;
+    page-break-after: always;
+    position: relative;
+    overflow: hidden;
+  }
+  .slide:last-child { page-break-after: avoid; }
+
+  /* Slide 1 — Title */
+  .s-title { background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%); color: #fff; text-align: center; align-items: center; }
+  .s-title .logo { font-size: 64px; font-weight: 800; letter-spacing: -2px; margin-bottom: 12px; }
+  .s-title .logo span { color: #38bdf8; }
+  .s-title .tagline { font-size: 28px; font-weight: 500; color: #94a3b8; margin-bottom: 40px; }
+  .s-title .badge { display: inline-block; background: rgba(56,189,248,0.15); color: #38bdf8; padding: 8px 24px; border-radius: 999px; font-size: 16px; font-weight: 600; border: 1px solid rgba(56,189,248,0.3); }
+  .s-title .sub { margin-top: 40px; font-size: 16px; color: #64748b; }
+
+  /* Slide 2 — Problem */
+  .s-problem { background: #fff; }
+  .slide-label { font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; color: #3b82f6; margin-bottom: 16px; }
+  .slide h2 { font-size: 44px; font-weight: 800; line-height: 1.15; margin-bottom: 40px; letter-spacing: -1px; }
+  .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .stat-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 32px; }
+  .stat-card .num { font-size: 48px; font-weight: 800; color: #3b82f6; line-height: 1; }
+  .stat-card .label { font-size: 18px; color: #475569; margin-top: 8px; line-height: 1.4; }
+
+  /* Slide 3 — Solution */
+  .s-solution { background: #f8fafc; }
+  .solution-flow { display: flex; align-items: center; gap: 20px; margin-top: 20px; }
+  .flow-step { flex: 1; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 28px; text-align: center; }
+  .flow-step .icon { font-size: 36px; margin-bottom: 12px; }
+  .flow-step .step-title { font-size: 18px; font-weight: 700; color: #0f172a; }
+  .flow-step .step-desc { font-size: 14px; color: #64748b; margin-top: 6px; }
+  .flow-arrow { font-size: 28px; color: #cbd5e1; flex-shrink: 0; }
+
+  /* Slide 4 — How it works */
+  .s-how { background: #fff; }
+  .example-box { background: #0f172a; border-radius: 16px; padding: 40px; color: #fff; margin-bottom: 32px; }
+  .example-box .voice { font-size: 32px; font-weight: 700; color: #38bdf8; margin-bottom: 8px; }
+  .example-box .parsed { font-size: 20px; color: #94a3b8; }
+  .tech-row { display: flex; gap: 24px; }
+  .tech-item { flex: 1; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; }
+  .tech-item .tech-name { font-size: 16px; font-weight: 700; color: #0f172a; }
+  .tech-item .tech-desc { font-size: 14px; color: #64748b; margin-top: 4px; }
+
+  /* Slide 5 — Features */
+  .s-features { background: #f8fafc; }
+  .feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .feat-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 28px; }
+  .feat-card .feat-icon { width: 48px; height: 48px; background: #eff6ff; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 16px; }
+  .feat-card h3 { font-size: 18px; font-weight: 700; color: #0f172a; margin-bottom: 6px; }
+  .feat-card p { font-size: 14px; color: #64748b; line-height: 1.5; }
+
+  /* Slide 6 — Market */
+  .s-market { background: #fff; }
+  .market-cols { display: flex; gap: 40px; }
+  .market-col { flex: 1; }
+  .market-num { font-size: 56px; font-weight: 800; color: #3b82f6; }
+  .market-label { font-size: 20px; color: #475569; margin-top: 4px; }
+  .market-desc { font-size: 15px; color: #94a3b8; margin-top: 8px; line-height: 1.5; }
+
+  /* Slide 7 — Business Model */
+  .s-biz { background: #f8fafc; }
+  .biz-tiers { display: flex; gap: 28px; }
+  .tier { flex: 1; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 32px; text-align: center; }
+  .tier.highlight { border-color: #3b82f6; box-shadow: 0 0 0 2px rgba(59,130,246,0.2); }
+  .tier .tier-name { font-size: 22px; font-weight: 700; color: #0f172a; }
+  .tier .tier-price { font-size: 36px; font-weight: 800; color: #3b82f6; margin: 12px 0; }
+  .tier .tier-price span { font-size: 16px; font-weight: 500; color: #94a3b8; }
+  .tier ul { text-align: left; list-style: none; margin-top: 16px; }
+  .tier ul li { font-size: 15px; color: #475569; padding: 6px 0; padding-left: 20px; position: relative; }
+  .tier ul li::before { content: ''; position: absolute; left: 0; top: 13px; width: 8px; height: 8px; background: #3b82f6; border-radius: 50%; }
+
+  /* Slide 8 — Tech */
+  .s-tech { background: #0f172a; color: #fff; }
+  .s-tech .slide-label { color: #38bdf8; }
+  .s-tech h2 { color: #fff; }
+  .arch-box { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 32px; font-family: 'Courier New', monospace; font-size: 16px; color: #94a3b8; line-height: 1.8; white-space: pre; }
+  .tech-stack-row { display: flex; gap: 20px; margin-top: 32px; }
+  .tech-pill { background: rgba(56,189,248,0.1); border: 1px solid rgba(56,189,248,0.2); color: #38bdf8; padding: 10px 20px; border-radius: 999px; font-size: 15px; font-weight: 600; }
+
+  /* Slide 9 — Team / CTA */
+  .s-cta { background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%); color: #fff; text-align: center; align-items: center; }
+  .s-cta h2 { color: #fff; font-size: 48px; }
+  .cta-links { margin-top: 40px; display: flex; gap: 32px; justify-content: center; }
+  .cta-link { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 12px; padding: 24px 40px; text-align: center; }
+  .cta-link .cta-label { font-size: 14px; color: #94a3b8; margin-bottom: 4px; }
+  .cta-link .cta-value { font-size: 18px; font-weight: 700; color: #fff; }
+
+  .footer { position: absolute; bottom: 24px; left: 80px; right: 80px; display: flex; justify-content: space-between; font-size: 12px; color: #94a3b8; }
+  .s-title .footer, .s-cta .footer { color: rgba(255,255,255,0.3); }
+  .s-tech .footer { color: rgba(255,255,255,0.3); }
+</style>
+</head>
+<body>
+
+<!-- SLIDE 1: Title -->
+<div class="slide s-title">
+  <div class="logo">qordrz <span>Voice POS</span></div>
+  <div class="tagline">Voice-first Point of Sale for Bharat</div>
+  <div class="badge">Build for Bharat Hackathon — Round 2</div>
+  <div class="sub">Shiva Ganesh &middot; November 2026</div>
+  <div class="footer"><span>qordrz.me</span><span>1 / 9</span></div>
+</div>
+
+<!-- SLIDE 2: Problem -->
+<div class="slide s-problem">
+  <div class="slide-label">The Problem</div>
+  <h2>India's small businesses are stuck<br>with slow, manual order-taking</h2>
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="num">70%+</div>
+      <div class="label">of India's $900B retail is unorganized — kirana stores, chai stalls, street vendors</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">22+</div>
+      <div class="label">official languages. Customers and staff often speak different ones</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">0</div>
+      <div class="label">affordable POS systems designed for voice-first, multilingual India</div>
+    </div>
+  </div>
+  <div class="footer"><span>qordrz Voice POS</span><span>2 / 9</span></div>
+</div>
+
+<!-- SLIDE 3: Solution -->
+<div class="slide s-solution">
+  <div class="slide-label">Our Solution</div>
+  <h2>Speak your order. AI does the rest.</h2>
+  <div class="solution-flow">
+    <div class="flow-step">
+      <div class="icon">&#x1F3A4;</div>
+      <div class="step-title">Speak</div>
+      <div class="step-desc">Customer or staff speaks the order in Hindi or English</div>
+    </div>
+    <div class="flow-arrow">&rarr;</div>
+    <div class="flow-step">
+      <div class="icon">&#x1F9E0;</div>
+      <div class="step-title">AI Parse</div>
+      <div class="step-desc">Claude AI understands the order, matches to menu items</div>
+    </div>
+    <div class="flow-arrow">&rarr;</div>
+    <div class="flow-step">
+      <div class="icon">&#x1F6D2;</div>
+      <div class="step-title">Cart</div>
+      <div class="step-desc">Items added to cart with correct quantities and prices</div>
+    </div>
+    <div class="flow-arrow">&rarr;</div>
+    <div class="flow-step">
+      <div class="icon">&#x1F4B3;</div>
+      <div class="step-title">Pay</div>
+      <div class="step-desc">UPI QR generated instantly, or pay cash at counter</div>
+    </div>
+  </div>
+  <div class="footer"><span>qordrz Voice POS</span><span>3 / 9</span></div>
+</div>
+
+<!-- SLIDE 4: How it works -->
+<div class="slide s-how">
+  <div class="slide-label">How It Works</div>
+  <h2>Bilingual voice understanding</h2>
+  <div class="example-box">
+    <div class="voice">"&#x0926;&#x094B; &#x091A;&#x093E;&#x092F; &#x0914;&#x0930; &#x090F;&#x0915; &#x0938;&#x092E;&#x094B;&#x0938;&#x093E;"</div>
+    <div class="parsed">&darr;&ensp; AI parses &rarr; 2x Masala Chai (&#8377;30) + 1x Samosa (&#8377;15) = &#8377;47.25 incl. GST</div>
+  </div>
+  <div class="tech-row">
+    <div class="tech-item">
+      <div class="tech-name">Web Speech API</div>
+      <div class="tech-desc">Browser-native speech recognition. No app install. Works on any Chrome phone.</div>
+    </div>
+    <div class="tech-item">
+      <div class="tech-name">Claude AI (NLP)</div>
+      <div class="tech-desc">Fuzzy matching, Hindi numbers (ek, do, teen...), mixed-language, context-aware.</div>
+    </div>
+    <div class="tech-item">
+      <div class="tech-name">Integer Paise Math</div>
+      <div class="tech-desc">All money stored as integer paise. Zero floating-point errors. Deterministic billing.</div>
+    </div>
+    <div class="tech-item">
+      <div class="tech-name">UPI Deep Link</div>
+      <div class="tech-desc">Generates standard UPI QR. Works with GPay, PhonePe, Paytm, any UPI app.</div>
+    </div>
+  </div>
+  <div class="footer"><span>qordrz Voice POS</span><span>4 / 9</span></div>
+</div>
+
+<!-- SLIDE 5: Features -->
+<div class="slide s-features">
+  <div class="slide-label">Features</div>
+  <h2>Everything a small shop needs</h2>
+  <div class="feat-grid">
+    <div class="feat-card">
+      <div class="feat-icon">&#x1F3A4;</div>
+      <h3>Voice Ordering</h3>
+      <p>Hindi + English speech recognition with real-time transcript and AI parsing</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">&#x1F4F1;</div>
+      <h3>Touch POS</h3>
+      <p>Tap products from categorized grid. Voice and touch work together seamlessly</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">&#x1F4B0;</div>
+      <h3>UPI Payments</h3>
+      <p>Auto-generated UPI QR for each order. Cash option for counter pickup</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">&#x1F4CB;</div>
+      <h3>Order Management</h3>
+      <p>Full lifecycle: Pending, Confirmed, Preparing, Ready, Completed with one-tap actions</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">&#x1F4CA;</div>
+      <h3>Analytics</h3>
+      <p>Today's revenue, order count, top products, average order value — all real-time</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">&#x1F310;</div>
+      <h3>Zero Install</h3>
+      <p>100% browser-based. Works on any smartphone with Chrome. No hardware needed</p>
+    </div>
+  </div>
+  <div class="footer"><span>qordrz Voice POS</span><span>5 / 9</span></div>
+</div>
+
+<!-- SLIDE 6: Market -->
+<div class="slide s-market">
+  <div class="slide-label">Market Opportunity</div>
+  <h2>Bharat's retail is ready for voice</h2>
+  <div class="market-cols">
+    <div class="market-col">
+      <div class="market-num">$900B</div>
+      <div class="market-label">India retail market</div>
+      <div class="market-desc">70%+ unorganized. Kirana stores, food stalls, local shops — the backbone of India's economy.</div>
+    </div>
+    <div class="market-col">
+      <div class="market-num">12M+</div>
+      <div class="market-label">Small food businesses</div>
+      <div class="market-desc">Restaurants, chai stalls, dhabas, bakeries, sweet shops — high-volume, manual operations.</div>
+    </div>
+    <div class="market-col">
+      <div class="market-num">500M+</div>
+      <div class="market-label">UPI users in India</div>
+      <div class="market-desc">Digital payments already adopted. Missing piece: a voice-first interface to generate bills and QR codes.</div>
+    </div>
+  </div>
+  <div class="footer"><span>qordrz Voice POS</span><span>6 / 9</span></div>
+</div>
+
+<!-- SLIDE 7: Business Model -->
+<div class="slide s-biz">
+  <div class="slide-label">Business Model</div>
+  <h2>SaaS pricing for every shop size</h2>
+  <div class="biz-tiers">
+    <div class="tier">
+      <div class="tier-name">Free</div>
+      <div class="tier-price">&#8377;0<span>/mo</span></div>
+      <ul>
+        <li>Touch POS</li>
+        <li>Up to 50 products</li>
+        <li>Order management</li>
+        <li>Cash payments</li>
+        <li>Basic analytics</li>
+      </ul>
+    </div>
+    <div class="tier highlight">
+      <div class="tier-name">Pro</div>
+      <div class="tier-price">&#8377;499<span>/mo</span></div>
+      <ul>
+        <li>Voice ordering (Hindi + English)</li>
+        <li>Unlimited products</li>
+        <li>UPI + online payments</li>
+        <li>Advanced analytics</li>
+        <li>Multi-staff support</li>
+        <li>Customer management</li>
+      </ul>
+    </div>
+    <div class="tier">
+      <div class="tier-name">Business</div>
+      <div class="tier-price">&#8377;999<span>/mo</span></div>
+      <ul>
+        <li>Everything in Pro</li>
+        <li>Inventory management</li>
+        <li>AI business insights</li>
+        <li>SMS notifications</li>
+        <li>Multi-location</li>
+        <li>Priority support</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer"><span>qordrz Voice POS</span><span>7 / 9</span></div>
+</div>
+
+<!-- SLIDE 8: Tech Stack -->
+<div class="slide s-tech">
+  <div class="slide-label">Technology</div>
+  <h2>Production-grade architecture</h2>
+  <div class="arch-box">Browser (Voice)  &rarr;  Web Speech API  &rarr;  /api/parse-voice  &rarr;  Claude AI
+     |                                            |
+     v                                            v
+Product Grid  &rarr;  Cart  &rarr;  /api/orders  &rarr;  PostgreSQL
+     |                                            |
+     v                                            v
+UPI QR Code   &larr;   Order Receipt   &larr;   Order State Machine</div>
+  <div class="tech-stack-row">
+    <div class="tech-pill">Next.js 15</div>
+    <div class="tech-pill">React 19</div>
+    <div class="tech-pill">TypeScript</div>
+    <div class="tech-pill">PostgreSQL</div>
+    <div class="tech-pill">Prisma</div>
+    <div class="tech-pill">Claude AI</div>
+    <div class="tech-pill">Tailwind CSS</div>
+    <div class="tech-pill">Docker</div>
+  </div>
+  <div class="footer"><span>qordrz Voice POS</span><span>8 / 9</span></div>
+</div>
+
+<!-- SLIDE 9: CTA -->
+<div class="slide s-cta">
+  <div class="slide-label" style="color:#38bdf8;">Thank You</div>
+  <h2>Voice POS is the future<br>of Bharat's small businesses</h2>
+  <p style="font-size:20px; color:#94a3b8; margin-top:16px; max-width:600px;">
+    qordrz is a Commerce OS already in production. Voice POS is a beta module bringing AI-powered voice ordering to millions of Indian shops.
+  </p>
+  <div class="cta-links">
+    <div class="cta-link">
+      <div class="cta-label">Production</div>
+      <div class="cta-value">qordrz.me</div>
+    </div>
+    <div class="cta-link">
+      <div class="cta-label">GitHub</div>
+      <div class="cta-value">github.com/ShivaGanesh1080-ops/voice-pos-bharat</div>
+    </div>
+    <div class="cta-link">
+      <div class="cta-label">Built by</div>
+      <div class="cta-value">Shiva Ganesh</div>
+    </div>
+  </div>
+  <div class="footer"><span>qordrz Voice POS</span><span>9 / 9</span></div>
+</div>
+
+</body>
+</html>
