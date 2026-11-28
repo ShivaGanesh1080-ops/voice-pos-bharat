@@ -158,7 +158,7 @@ function speakWithBrowserSynthesis(
   }
 
   speechSynthesis.cancel();
-  const timeoutMs = Math.min(6000, Math.max(1200, speakText.length * 95));
+  const timeoutMs = Math.min(12000, Math.max(1200, speakText.length * 160));
   _activeTimer = setTimeout(finish, timeoutMs);
 
   try {
@@ -282,7 +282,16 @@ export function speak(text: string, lang: VoiceTtsLang = "hi-IN"): Promise<void>
 
     const abortCtrl = new AbortController();
     _activeFetchAbort = abortCtrl;
-    _activeTimer = setTimeout(finish, Math.min(6500, Math.max(2500, text.length * 110)));
+    _activeTimer = setTimeout(() => {
+      if (settled || _speechGen !== myGen) return;
+      abortCtrl.abort();
+      if (hasSynth) {
+        _activeTimer = null;
+        speakWithBrowserSynthesis(text, lang, finish);
+      } else {
+        finish();
+      }
+    }, 4800);
 
     const playFallback = () => {
       if (settled || _speechGen !== myGen) return;
@@ -297,14 +306,28 @@ export function speak(text: string, lang: VoiceTtsLang = "hi-IN"): Promise<void>
     void fetchNeuralAudioUrl(text, lang, abortCtrl.signal).then((audioUrl) => {
       if (settled || _speechGen !== myGen) return;
       if (_activeFetchAbort === abortCtrl) _activeFetchAbort = null;
+      if (_activeTimer != null) {
+        clearTimeout(_activeTimer);
+        _activeTimer = null;
+      }
       if (!audioUrl) {
         playFallback();
         return;
       }
       try {
         const audio = new Audio(audioUrl);
-        audio.playbackRate = 1.08;
+        const rate = 1.05;
+        audio.playbackRate = rate;
         _activeAudio = audio;
+        _activeTimer = setTimeout(finish, Math.min(18000, Math.max(8000, text.length * 250 + 2000)));
+        audio.onloadedmetadata = () => {
+          if (settled || _speechGen !== myGen || _activeAudio !== audio) return;
+          if (Number.isFinite(audio.duration) && audio.duration > 0) {
+            if (_activeTimer != null) clearTimeout(_activeTimer);
+            const expectedMs = Math.ceil((audio.duration / rate) * 1000) + 1500;
+            _activeTimer = setTimeout(finish, Math.min(20000, Math.max(2500, expectedMs)));
+          }
+        };
         audio.onended = finish;
         audio.onerror = playFallback;
         void audio.play().catch(playFallback);
