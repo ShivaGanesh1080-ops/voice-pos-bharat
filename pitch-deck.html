@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>qordrz Voice POS — Pitch Deck</title>
+<title>qordrz Voice POS — Build for Bharat Pitch Deck</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
   @page { size: landscape; margin: 0; }
@@ -12,7 +12,7 @@
 
   .slide {
     width: 100vw; height: 100vh;
-    padding: 60px 80px;
+    padding: 52px 72px;
     display: flex; flex-direction: column; justify-content: center;
     page-break-after: always;
     position: relative;
@@ -20,89 +20,52 @@
   }
   .slide:last-child { page-break-after: avoid; }
 
-  /* Slide 1 — Title */
   .s-title { background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%); color: #fff; text-align: center; align-items: center; }
-  .s-title .logo { font-size: 64px; font-weight: 800; letter-spacing: -2px; margin-bottom: 12px; }
+  .s-title .logo { font-size: 62px; font-weight: 800; letter-spacing: -2px; margin-bottom: 12px; }
   .s-title .logo span { color: #38bdf8; }
-  .s-title .tagline { font-size: 28px; font-weight: 500; color: #94a3b8; margin-bottom: 40px; }
-  .s-title .badge { display: inline-block; background: rgba(56,189,248,0.15); color: #38bdf8; padding: 8px 24px; border-radius: 999px; font-size: 16px; font-weight: 600; border: 1px solid rgba(56,189,248,0.3); }
-  .s-title .sub { margin-top: 40px; font-size: 16px; color: #64748b; }
+  .s-title .tagline { font-size: 26px; font-weight: 500; color: #cbd5e1; margin-bottom: 36px; max-width: 780px; }
+  .s-title .badge { display: inline-block; background: rgba(56,189,248,0.15); color: #38bdf8; padding: 8px 24px; border-radius: 999px; font-size: 16px; font-weight: 600; border: 1px solid rgba(56,189,248,0.35); }
+  .s-title .sub { margin-top: 32px; font-size: 16px; color: #94a3b8; }
 
-  /* Slide 2 — Problem */
-  .s-problem { background: #fff; }
-  .slide-label { font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; color: #3b82f6; margin-bottom: 16px; }
-  .slide h2 { font-size: 44px; font-weight: 800; line-height: 1.15; margin-bottom: 40px; letter-spacing: -1px; }
-  .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
-  .stat-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 32px; }
-  .stat-card .num { font-size: 48px; font-weight: 800; color: #3b82f6; line-height: 1; }
-  .stat-card .label { font-size: 18px; color: #475569; margin-top: 8px; line-height: 1.4; }
+  .s-light { background: #fff; }
+  .s-soft { background: #f8fafc; }
+  .s-dark { background: #0f172a; color: #fff; }
 
-  /* Slide 3 — Solution */
-  .s-solution { background: #f8fafc; }
-  .solution-flow { display: flex; align-items: center; gap: 20px; margin-top: 20px; }
-  .flow-step { flex: 1; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 28px; text-align: center; }
-  .flow-step .icon { font-size: 36px; margin-bottom: 12px; }
-  .flow-step .step-title { font-size: 18px; font-weight: 700; color: #0f172a; }
-  .flow-step .step-desc { font-size: 14px; color: #64748b; margin-top: 6px; }
-  .flow-arrow { font-size: 28px; color: #cbd5e1; flex-shrink: 0; }
+  .slide-label { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: #2563eb; margin-bottom: 12px; }
+  .s-dark .slide-label { color: #38bdf8; }
+  .slide h2 { font-size: 40px; font-weight: 800; line-height: 1.15; margin-bottom: 30px; letter-spacing: -1px; }
+  .s-dark h2 { color: #fff; }
 
-  /* Slide 4 — How it works */
-  .s-how { background: #fff; }
-  .example-box { background: #0f172a; border-radius: 16px; padding: 40px; color: #fff; margin-bottom: 32px; }
-  .example-box .voice { font-size: 32px; font-weight: 700; color: #38bdf8; margin-bottom: 8px; }
-  .example-box .parsed { font-size: 20px; color: #94a3b8; }
-  .tech-row { display: flex; gap: 24px; }
-  .tech-item { flex: 1; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; }
-  .tech-item .tech-name { font-size: 16px; font-weight: 700; color: #0f172a; }
-  .tech-item .tech-desc { font-size: 14px; color: #64748b; margin-top: 4px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+  .card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 26px; }
+  .s-soft .card { background: #fff; }
+  .s-dark .card { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.14); }
 
-  /* Slide 5 — Features */
-  .s-features { background: #f8fafc; }
-  .feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-  .feat-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 28px; }
-  .feat-card .feat-icon { width: 48px; height: 48px; background: #eff6ff; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 16px; }
-  .feat-card h3 { font-size: 18px; font-weight: 700; color: #0f172a; margin-bottom: 6px; }
-  .feat-card p { font-size: 14px; color: #64748b; line-height: 1.5; }
+  .num { font-size: 44px; font-weight: 800; color: #2563eb; line-height: 1.05; }
+  .s-dark .num { color: #38bdf8; }
+  .card-title { font-size: 18px; font-weight: 700; margin-top: 8px; margin-bottom: 8px; }
+  .card-body { font-size: 14px; color: #475569; line-height: 1.55; }
+  .s-dark .card-body { color: #cbd5e1; }
 
-  /* Slide 6 — Market */
-  .s-market { background: #fff; }
-  .market-cols { display: flex; gap: 40px; }
-  .market-col { flex: 1; }
-  .market-num { font-size: 56px; font-weight: 800; color: #3b82f6; }
-  .market-label { font-size: 20px; color: #475569; margin-top: 4px; }
-  .market-desc { font-size: 15px; color: #94a3b8; margin-top: 8px; line-height: 1.5; }
+  .example-box { background: #0f172a; border-radius: 16px; padding: 28px 34px; color: #fff; margin-bottom: 24px; }
+  .example-box .voice { font-size: 24px; font-weight: 700; color: #38bdf8; margin-bottom: 8px; }
+  .example-box .parsed { font-size: 16px; color: #cbd5e1; line-height: 1.5; }
 
-  /* Slide 7 — Business Model */
-  .s-biz { background: #f8fafc; }
-  .biz-tiers { display: flex; gap: 28px; }
-  .tier { flex: 1; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 32px; text-align: center; }
-  .tier.highlight { border-color: #3b82f6; box-shadow: 0 0 0 2px rgba(59,130,246,0.2); }
-  .tier .tier-name { font-size: 22px; font-weight: 700; color: #0f172a; }
-  .tier .tier-price { font-size: 36px; font-weight: 800; color: #3b82f6; margin: 12px 0; }
-  .tier .tier-price span { font-size: 16px; font-weight: 500; color: #94a3b8; }
-  .tier ul { text-align: left; list-style: none; margin-top: 16px; }
-  .tier ul li { font-size: 15px; color: #475569; padding: 6px 0; padding-left: 20px; position: relative; }
-  .tier ul li::before { content: ''; position: absolute; left: 0; top: 13px; width: 8px; height: 8px; background: #3b82f6; border-radius: 50%; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+  .pill { background: #eff6ff; border: 1px solid #bfdbfe; color: #1d4ed8; padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+  .s-dark .pill { background: rgba(56,189,248,0.12); border-color: rgba(56,189,248,0.28); color: #38bdf8; }
 
-  /* Slide 8 — Tech */
-  .s-tech { background: #0f172a; color: #fff; }
-  .s-tech .slide-label { color: #38bdf8; }
-  .s-tech h2 { color: #fff; }
-  .arch-box { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 32px; font-family: 'Courier New', monospace; font-size: 16px; color: #94a3b8; line-height: 1.8; white-space: pre; }
-  .tech-stack-row { display: flex; gap: 20px; margin-top: 32px; }
-  .tech-pill { background: rgba(56,189,248,0.1); border: 1px solid rgba(56,189,248,0.2); color: #38bdf8; padding: 10px 20px; border-radius: 999px; font-size: 15px; font-weight: 600; }
+  .tier-list { list-style: none; margin-top: 12px; }
+  .tier-list li { font-size: 14px; color: #475569; padding: 5px 0 5px 18px; position: relative; line-height: 1.45; }
+  .s-dark .tier-list li { color: #cbd5e1; }
+  .tier-list li::before { content: ''; position: absolute; left: 0; top: 11px; width: 7px; height: 7px; background: #2563eb; border-radius: 50%; }
+  .s-dark .tier-list li::before { background: #38bdf8; }
 
-  /* Slide 9 — Team / CTA */
-  .s-cta { background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%); color: #fff; text-align: center; align-items: center; }
-  .s-cta h2 { color: #fff; font-size: 48px; }
-  .cta-links { margin-top: 40px; display: flex; gap: 32px; justify-content: center; }
-  .cta-link { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 12px; padding: 24px 40px; text-align: center; }
-  .cta-link .cta-label { font-size: 14px; color: #94a3b8; margin-bottom: 4px; }
-  .cta-link .cta-value { font-size: 18px; font-weight: 700; color: #fff; }
+  .arch-box { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; padding: 24px; font-family: 'Courier New', monospace; font-size: 14px; color: #cbd5e1; line-height: 1.7; white-space: pre-wrap; }
 
-  .footer { position: absolute; bottom: 24px; left: 80px; right: 80px; display: flex; justify-content: space-between; font-size: 12px; color: #94a3b8; }
-  .s-title .footer, .s-cta .footer { color: rgba(255,255,255,0.3); }
-  .s-tech .footer { color: rgba(255,255,255,0.3); }
+  .footer { position: absolute; bottom: 20px; left: 72px; right: 72px; display: flex; justify-content: space-between; font-size: 12px; color: #94a3b8; }
+  .s-title .footer, .s-dark .footer { color: rgba(255,255,255,0.45); }
 </style>
 </head>
 <body>
@@ -110,247 +73,218 @@
 <!-- SLIDE 1: Title -->
 <div class="slide s-title">
   <div class="logo">qordrz <span>Voice POS</span></div>
-  <div class="tagline">Voice-first Point of Sale for Bharat</div>
-  <div class="badge">Build for Bharat Hackathon — Round 2</div>
-  <div class="sub">Shiva Ganesh &middot; November 2026</div>
-  <div class="footer"><span>qordrz.me</span><span>1 / 9</span></div>
+  <div class="tagline">Concurrent Multilingual Voice-First Point of Sale for India's Small Businesses</div>
+  <div class="badge">Build for Bharat Hackathon (Scaler x Wispr Flow) — Round 2</div>
+  <div class="sub">Akku Shiva Ganesh &middot; SR University &middot; Theme: Livelihoods &amp; Small Business &middot; Nov 2026</div>
+  <div class="footer"><span>qordrz.me · github.com/ShivaGanesh1080-ops/voice-pos-bharat</span><span>1 / 9</span></div>
 </div>
 
-<!-- SLIDE 2: Problem -->
-<div class="slide s-problem">
-  <div class="slide-label">The Problem</div>
-  <h2>India's small businesses are stuck<br>with slow, manual order-taking</h2>
-  <div class="stat-grid">
-    <div class="stat-card">
-      <div class="num">70%+</div>
-      <div class="label">of India's $900B retail is unorganized — kirana stores, chai stalls, street vendors</div>
+<!-- SLIDE 2: Problem & Solution -->
+<div class="slide s-light">
+  <div class="slide-label">Problem &amp; Solution</div>
+  <h2>Tap-heavy POS billing slows down rush-hour counters across multilingual India</h2>
+  <div class="grid-2">
+    <div class="card">
+      <div class="num">The Problem</div>
+      <div class="card-title">Kirana stores, chai stalls &amp; local eateries lose time searching tiny screens</div>
+      <p class="card-body">
+        Over 70% of India's $900B retail runs in unorganized physical shops. During rush hours, owners juggle sticky hands, handwritten chits, pack weights ("Tata Salt 1kg", "Coca-Cola 750ml"), and customers speaking Hindi, Telugu, Hinglish, Tenglish, and English. Typing or tapping each SKU creates queues and billing errors.
+      </p>
     </div>
-    <div class="stat-card">
-      <div class="num">22+</div>
-      <div class="label">official languages. Customers and staff often speak different ones</div>
-    </div>
-    <div class="stat-card">
-      <div class="num">0</div>
-      <div class="label">affordable POS systems designed for voice-first, multilingual India</div>
+    <div class="card">
+      <div class="num">Our Solution</div>
+      <div class="card-title">Speak items concurrently, edit live, generate GST bill &amp; UPI QR hands-free</div>
+      <p class="card-body">
+        qordrz Voice POS replaces multi-tap POS entry with a continuous voice pipeline: cashiers speak back-to-back in Hindi, Telugu, or English, remove or update items mid-order ("delete milk packet" / "తీసేయి"), trigger discounts or UPI/Cash checkout by voice, and generate instant UPI QR receipts in milliseconds.
+      </p>
     </div>
   </div>
-  <div class="footer"><span>qordrz Voice POS</span><span>2 / 9</span></div>
+  <div class="footer"><span>qordrz Voice POS — Problem &amp; Solution</span><span>2 / 9</span></div>
 </div>
 
-<!-- SLIDE 3: Solution -->
-<div class="slide s-solution">
-  <div class="slide-label">Our Solution</div>
-  <h2>Speak your order. AI does the rest.</h2>
-  <div class="solution-flow">
-    <div class="flow-step">
-      <div class="icon">&#x1F3A4;</div>
-      <div class="step-title">Speak</div>
-      <div class="step-desc">Customer or staff speaks the order in Hindi or English</div>
-    </div>
-    <div class="flow-arrow">&rarr;</div>
-    <div class="flow-step">
-      <div class="icon">&#x1F9E0;</div>
-      <div class="step-title">AI Parse</div>
-      <div class="step-desc">Claude AI understands the order, matches to menu items</div>
-    </div>
-    <div class="flow-arrow">&rarr;</div>
-    <div class="flow-step">
-      <div class="icon">&#x1F6D2;</div>
-      <div class="step-title">Cart</div>
-      <div class="step-desc">Items added to cart with correct quantities and prices</div>
-    </div>
-    <div class="flow-arrow">&rarr;</div>
-    <div class="flow-step">
-      <div class="icon">&#x1F4B3;</div>
-      <div class="step-title">Pay</div>
-      <div class="step-desc">UPI QR generated instantly, or pay cash at counter</div>
-    </div>
-  </div>
-  <div class="footer"><span>qordrz Voice POS</span><span>3 / 9</span></div>
-</div>
-
-<!-- SLIDE 4: How it works -->
-<div class="slide s-how">
-  <div class="slide-label">How It Works</div>
-  <h2>Bilingual voice understanding</h2>
+<!-- SLIDE 3: How Concurrent Voice Works -->
+<div class="slide s-soft">
+  <div class="slide-label">Core Voice Workflow</div>
+  <h2>Concurrent streaming + cart-aware Bharat SKU resolution</h2>
   <div class="example-box">
-    <div class="voice">"&#x0926;&#x094B; &#x091A;&#x093E;&#x092F; &#x0914;&#x0930; &#x090F;&#x0915; &#x0938;&#x092E;&#x094B;&#x0938;&#x093E;"</div>
-    <div class="parsed">&darr;&ensp; AI parses &rarr; 2x Masala Chai (&#8377;30) + 1x Samosa (&#8377;15) = &#8377;47.25 incl. GST</div>
+    <div class="voice">Hindi: "दो चाय और एक समोसा" &nbsp;|&nbsp; Telugu: "రెండు పాలు ఒక ఉప్పు" &nbsp;|&nbsp; English: "2 thums up delete samosa bill upi"</div>
+    <div class="parsed">&rarr; Continuous hot-mic captures back-to-back clauses concurrently via an ordered async worker queue &rarr; Strip pack noise ("1kg", "500ml") &amp; resolve regional aliases (paalu=milk, uppu=salt, dudh=milk) &rarr; Update cart + generate GST bill + instant UPI QR.</div>
   </div>
-  <div class="tech-row">
-    <div class="tech-item">
-      <div class="tech-name">Web Speech API</div>
-      <div class="tech-desc">Browser-native speech recognition. No app install. Works on any Chrome phone.</div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-title">Always-On Concurrent Queue</div>
+      <p class="card-body">Never turns off the microphone between items. Clause #1 parses asynchronously while Clause #2 is already streaming.</p>
     </div>
-    <div class="tech-item">
-      <div class="tech-name">Claude AI (NLP)</div>
-      <div class="tech-desc">Fuzzy matching, Hindi numbers (ek, do, teen...), mixed-language, context-aware.</div>
+    <div class="card">
+      <div class="card-title">Cart-Aware Delete Safety</div>
+      <p class="card-body">Active cart items are checked deterministically before additions so "delete samosa" or "మిల్క్ ప్యాకెట్ తీసేయి" never adds duplicates.</p>
     </div>
-    <div class="tech-item">
-      <div class="tech-name">Integer Paise Math</div>
-      <div class="tech-desc">All money stored as integer paise. Zero floating-point errors. Deterministic billing.</div>
-    </div>
-    <div class="tech-item">
-      <div class="tech-name">UPI Deep Link</div>
-      <div class="tech-desc">Generates standard UPI QR. Works with GPay, PhonePe, Paytm, any UPI app.</div>
+    <div class="card">
+      <div class="card-title">Non-Blocking Tactile Audio</div>
+      <p class="card-body">55ms WebAudio chimes confirm rapid item edits without pausing speech, with instant voice barge-in on totals and checkout.</p>
     </div>
   </div>
-  <div class="footer"><span>qordrz Voice POS</span><span>4 / 9</span></div>
+  <div class="footer"><span>qordrz Voice POS — Live Architecture</span><span>3 / 9</span></div>
 </div>
 
-<!-- SLIDE 5: Features -->
-<div class="slide s-features">
-  <div class="slide-label">Features</div>
-  <h2>Everything a small shop needs</h2>
-  <div class="feat-grid">
-    <div class="feat-card">
-      <div class="feat-icon">&#x1F3A4;</div>
-      <h3>Voice Ordering</h3>
-      <p>Hindi + English speech recognition with real-time transcript and AI parsing</p>
+<!-- SLIDE 4: Users & Market Size -->
+<div class="slide s-light">
+  <div class="slide-label">Who It Is For</div>
+  <h2>Built for 63M+ Indian MSMEs already powered by UPI</h2>
+  <div class="grid-3">
+    <div class="card">
+      <div class="num">12M+</div>
+      <div class="card-title">Food Stalls, Tea Counters &amp; Eateries</div>
+      <p class="card-body">High-turnover counters taking rapid repeat orders where dirty or busy hands make phone typing impractical.</p>
     </div>
-    <div class="feat-card">
-      <div class="feat-icon">&#x1F4F1;</div>
-      <h3>Touch POS</h3>
-      <p>Tap products from categorized grid. Voice and touch work together seamlessly</p>
+    <div class="card">
+      <div class="num">30M+</div>
+      <div class="card-title">Kirana, Dairy &amp; Neighbourhood Retail</div>
+      <p class="card-body">Shopkeepers juggling branded packs ("Tata Salt 1kg", "Parle-G 250g") across regional dialects like Hindi and Telugu.</p>
     </div>
-    <div class="feat-card">
-      <div class="feat-icon">&#x1F4B0;</div>
-      <h3>UPI Payments</h3>
-      <p>Auto-generated UPI QR for each order. Cash option for counter pickup</p>
-    </div>
-    <div class="feat-card">
-      <div class="feat-icon">&#x1F4CB;</div>
-      <h3>Order Management</h3>
-      <p>Full lifecycle: Pending, Confirmed, Preparing, Ready, Completed with one-tap actions</p>
-    </div>
-    <div class="feat-card">
-      <div class="feat-icon">&#x1F4CA;</div>
-      <h3>Analytics</h3>
-      <p>Today's revenue, order count, top products, average order value — all real-time</p>
-    </div>
-    <div class="feat-card">
-      <div class="feat-icon">&#x1F310;</div>
-      <h3>Zero Install</h3>
-      <p>100% browser-based. Works on any smartphone with Chrome. No hardware needed</p>
+    <div class="card">
+      <div class="num">500M+</div>
+      <div class="card-title">UPI Users Already Ready at Counter</div>
+      <p class="card-body">Merchants already accept GPay/PhonePe/Paytm QR — the missing layer is effortless voice-to-bill generation.</p>
     </div>
   </div>
-  <div class="footer"><span>qordrz Voice POS</span><span>5 / 9</span></div>
+  <div class="pill-row">
+    <span class="pill">Primary Users: Shop Owners &amp; Counter Staff</span>
+    <span class="pill">Languages: Hindi / Hinglish, Telugu / Tenglish, Indian English</span>
+    <span class="pill">Zero Hardware Lock-in: Any Chrome Phone or Counter Tablet</span>
+  </div>
+  <div class="footer"><span>qordrz Voice POS — Users &amp; Market</span><span>4 / 9</span></div>
 </div>
 
-<!-- SLIDE 6: Market -->
-<div class="slide s-market">
-  <div class="slide-label">Market Opportunity</div>
-  <h2>Bharat's retail is ready for voice</h2>
-  <div class="market-cols">
-    <div class="market-col">
-      <div class="market-num">$900B</div>
-      <div class="market-label">India retail market</div>
-      <div class="market-desc">70%+ unorganized. Kirana stores, food stalls, local shops — the backbone of India's economy.</div>
+<!-- SLIDE 5: Dependencies, Cost & Outage Fallback -->
+<div class="slide s-dark">
+  <div class="slide-label">Dependencies &amp; Cost / Outage Resilience</div>
+  <h2>3-Tier degradation keeps billing working if AI APIs get costly or fail</h2>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-title">Tier 1 · Cloud Streaming ($0 Credits)</div>
+      <p class="card-body"><strong>Deepgram Nova-3 WebSocket</strong> (via 30s ephemeral JWT + SKU keyterm boosting) + <strong>Groq Llama 3.3 70B</strong> (or Anthropic Claude) for noisy multi-clause NLU.</p>
     </div>
-    <div class="market-col">
-      <div class="market-num">12M+</div>
-      <div class="market-label">Small food businesses</div>
-      <div class="market-desc">Restaurants, chai stalls, dhabas, bakeries, sweet shops — high-volume, manual operations.</div>
+    <div class="card">
+      <div class="card-title">Tier 2 · Automatic Local Parser Fallback</div>
+      <p class="card-body"><strong>Zero-API-Cost Bharat Parser</strong> (`voice-parser.ts`) resolves exact SKUs, Hindi/Telugu scripts &amp; transliterations, quantities, deletions, and commands in &lt;2ms on-server/client.</p>
     </div>
-    <div class="market-col">
-      <div class="market-num">500M+</div>
-      <div class="market-label">UPI users in India</div>
-      <div class="market-desc">Digital payments already adopted. Missing piece: a voice-first interface to generate bills and QR codes.</div>
+    <div class="card">
+      <div class="card-title">What If Models Get Costly or Go Down?</div>
+      <p class="card-body">If Deepgram, Groq, or Claude quota runs out, gets expensive, or returns 5xx, the UI automatically drops to <strong>Browser SpeechRecognition + Offline Bharat Parser</strong> at ₹0 marginal AI cost — billing never stops.</p>
     </div>
   </div>
-  <div class="footer"><span>qordrz Voice POS</span><span>6 / 9</span></div>
+  <div class="arch-box" style="margin-top:20px;">Spoken Audio/Text &rarr; Tier 1: Deepgram Nova-3 + Groq Llama 3.3 70B (&lt;400ms)
+                     │ (on timeout / cost limit / missing keys)
+                     ▼
+                 Tier 2: Web Speech API + Qordrz Deterministic Bharat Parser (₹0 cost, works offline/Docker key-free!)
+                     │
+                     ▼
+                 PostgreSQL Order (integer paise GST) &rarr; Instant Dynamic UPI QR Receipt</div>
+  <div class="footer"><span>qordrz Voice POS — Dependencies &amp; Resilience</span><span>5 / 9</span></div>
+</div>
+
+<!-- SLIDE 6: Product Features -->
+<div class="slide s-soft">
+  <div class="slide-label">Key Capabilities</div>
+  <h2>Full retail POS workflow driven by speech or touch</h2>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-title">Trilingual Voice Billing</div>
+      <p class="card-body">Switch seamlessly across Hindi, English, and Telugu (`రెండు పాలు`, `दो चाय`, `2 thums up`) with number &amp; alias mapping.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Cart Edit &amp; Voice Checkout</div>
+      <p class="card-body">Supports mid-bill deletions ("delete samosa"), cart clearing, and direct payment trigger ("bill upi" / "cash").</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Order Lifecycle &amp; Analytics</div>
+      <p class="card-body">Integer-paise GST billing, instant UPI QR receipts, live order status progression, and daily revenue/SKU analytics.</p>
+    </div>
+  </div>
+  <div class="footer"><span>qordrz Voice POS — Features</span><span>6 / 9</span></div>
 </div>
 
 <!-- SLIDE 7: Business Model -->
-<div class="slide s-biz">
-  <div class="slide-label">Business Model</div>
-  <h2>SaaS pricing for every shop size</h2>
-  <div class="biz-tiers">
-    <div class="tier">
-      <div class="tier-name">Free</div>
-      <div class="tier-price">&#8377;0<span>/mo</span></div>
-      <ul>
-        <li>Touch POS</li>
-        <li>Up to 50 products</li>
-        <li>Order management</li>
-        <li>Cash payments</li>
-        <li>Basic analytics</li>
+<div class="slide s-light">
+  <div class="slide-label">Sustainability &amp; Pricing</div>
+  <h2>High-margin hybrid model: local fast-path keeps AI cost near zero</h2>
+  <div class="grid-3">
+    <div class="card">
+      <div class="num">₹0</div>
+      <div class="card-title">Starter Plan (Touch + Local Voice)</div>
+      <ul class="tier-list">
+        <li>Touch POS + UPI QR receipts</li>
+        <li>Built-in offline Hindi/Telugu/EN parser</li>
+        <li>Zero server AI spend per shop</li>
       </ul>
     </div>
-    <div class="tier highlight">
-      <div class="tier-name">Pro</div>
-      <div class="tier-price">&#8377;499<span>/mo</span></div>
-      <ul>
-        <li>Voice ordering (Hindi + English)</li>
-        <li>Unlimited products</li>
-        <li>UPI + online payments</li>
-        <li>Advanced analytics</li>
-        <li>Multi-staff support</li>
-        <li>Customer management</li>
+    <div class="card" style="border-color:#2563eb;">
+      <div class="num">₹499/mo</div>
+      <div class="card-title">Pro Voice POS</div>
+      <ul class="tier-list">
+        <li>Concurrent Deepgram streaming + SKU boost</li>
+        <li>Fast Groq/LLM fallback for noisy shops</li>
+        <li>Deterministic parser absorbs 70%+ hits free</li>
       </ul>
     </div>
-    <div class="tier">
-      <div class="tier-name">Business</div>
-      <div class="tier-price">&#8377;999<span>/mo</span></div>
-      <ul>
-        <li>Everything in Pro</li>
-        <li>Inventory management</li>
-        <li>AI business insights</li>
-        <li>SMS notifications</li>
-        <li>Multi-location</li>
-        <li>Priority support</li>
+    <div class="card">
+      <div class="num">₹999/mo</div>
+      <div class="card-title">Qordrz Commerce OS</div>
+      <ul class="tier-list">
+        <li>Full QR storefront + Kitchen Display</li>
+        <li>Inventory tracking &amp; multi-staff roles</li>
+        <li>Admin beta flag rollout across branches</li>
       </ul>
     </div>
   </div>
-  <div class="footer"><span>qordrz Voice POS</span><span>7 / 9</span></div>
+  <div class="footer"><span>qordrz Voice POS — Business Model</span><span>7 / 9</span></div>
 </div>
 
-<!-- SLIDE 8: Tech Stack -->
-<div class="slide s-tech">
-  <div class="slide-label">Technology</div>
-  <h2>Production-grade architecture</h2>
-  <div class="arch-box">Browser (Voice)  &rarr;  Web Speech API  &rarr;  /api/parse-voice  &rarr;  Claude AI
-     |                                            |
-     v                                            v
-Product Grid  &rarr;  Cart  &rarr;  /api/orders  &rarr;  PostgreSQL
-     |                                            |
-     v                                            v
-UPI QR Code   &larr;   Order Receipt   &larr;   Order State Machine</div>
-  <div class="tech-stack-row">
-    <div class="tech-pill">Next.js 15</div>
-    <div class="tech-pill">React 19</div>
-    <div class="tech-pill">TypeScript</div>
-    <div class="tech-pill">PostgreSQL</div>
-    <div class="tech-pill">Prisma</div>
-    <div class="tech-pill">Claude AI</div>
-    <div class="tech-pill">Tailwind CSS</div>
-    <div class="tech-pill">Docker</div>
+<!-- SLIDE 8: Launch Plan -->
+<div class="slide s-soft">
+  <div class="slide-label">Launch Plan &amp; Go-To-Market</div>
+  <h2>How we reach first shopkeepers and scale across Bharat</h2>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-title">Phase 1 · Live Beta Inside Qordrz (Week 1–4)</div>
+      <p class="card-body">Deploy behind Qordrz's per-shop `voice-pos` Admin beta flag on live pilot shops (`qordrz.me`, starting with Ganeshcafe in Warangal/Telangana) to gather real counter accuracy telemetry.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Phase 2 · Hyperlocal Kirana &amp; Campus Clusters (Month 2–4)</div>
+      <p class="card-body">Onboard 100+ college canteens, tea stalls, and kirana outlets across Telangana &amp; Andhra (Telugu + Hindi pilots) with zero-hardware setup on their existing Android phones.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Phase 3 · Organic Counter Viral Loop (Month 4+)</div>
+      <p class="card-body">Every customer scanning Qordrz QR receipts &amp; counter standees sees "Powered by qordrz Voice POS"; local POS/packaging distributors refer neighboring shops for recurring SaaS commission.</p>
+    </div>
   </div>
-  <div class="footer"><span>qordrz Voice POS</span><span>8 / 9</span></div>
+  <div class="footer"><span>qordrz Voice POS — Launch Plan</span><span>8 / 9</span></div>
 </div>
 
-<!-- SLIDE 9: CTA -->
-<div class="slide s-cta">
-  <div class="slide-label" style="color:#38bdf8;">Thank You</div>
-  <h2>Voice POS is the future<br>of Bharat's small businesses</h2>
-  <p style="font-size:20px; color:#94a3b8; margin-top:16px; max-width:600px;">
-    qordrz is a Commerce OS already in production. Voice POS is a beta module bringing AI-powered voice ordering to millions of Indian shops.
-  </p>
-  <div class="cta-links">
-    <div class="cta-link">
-      <div class="cta-label">Production</div>
-      <div class="cta-value">qordrz.me</div>
+<!-- SLIDE 9: Setup & Summary -->
+<div class="slide s-dark">
+  <div class="slide-label">Ready to Test</div>
+  <h2>One-command Docker setup — zero API keys required to evaluate</h2>
+  <div class="arch-box">git clone https://github.com/ShivaGanesh1080-ops/voice-pos-bharat
+cd voice-pos-bharat
+docker compose up --build
+# Open http://localhost:3000 (auto-seeds 24 Indian café + kirana SKUs)</div>
+  <div class="grid-3" style="margin-top:24px;">
+    <div class="card">
+      <div class="card-title">GitHub Repo (Public)</div>
+      <p class="card-body">github.com/ShivaGanesh1080-ops/voice-pos-bharat</p>
     </div>
-    <div class="cta-link">
-      <div class="cta-label">GitHub</div>
-      <div class="cta-value">github.com/ShivaGanesh1080-ops/voice-pos-bharat</div>
+    <div class="card">
+      <div class="card-title">Live Production Platform</div>
+      <p class="card-body">qordrz.me ("voice-pos" Beta Module)</p>
     </div>
-    <div class="cta-link">
-      <div class="cta-label">Built by</div>
-      <div class="cta-value">Shiva Ganesh</div>
+    <div class="card">
+      <div class="card-title">Founder</div>
+      <p class="card-body">Akku Shiva Ganesh · Solo Builder</p>
     </div>
   </div>
-  <div class="footer"><span>qordrz Voice POS</span><span>9 / 9</span></div>
+  <div class="footer"><span>qordrz Voice POS — Build for Bharat Round 2</span><span>9 / 9</span></div>
 </div>
 
 </body>

@@ -1,163 +1,84 @@
-# qordrz Voice POS
+# qordrz Voice POS — Bharat's Multilingual Voice-First Point of Sale
 
-> Voice-first Point of Sale for Bharat's small businesses
+**Speak your order in Hindi, Telugu, or English — AI builds the cart, handles edits/deletions, computes GST, and generates a live UPI QR receipt.**
 
-**Build for Bharat Hackathon — Round 2 Submission**
+Built for **Build for Bharat Hackathon (Scaler x Wispr Flow — Round 2)** under **Livelihoods & Small Business**, and integrated as the `voice-pos` beta module inside **[qordrz.me](https://qordrz.me)**.
 
-qordrz Voice POS is a beta feature of [qordrz](https://qordrz.me) — a Commerce OS for physical businesses. It enables small shop owners across India to take orders using **voice commands in Hindi and English**, powered by AI.
+---
 
-## The Problem
+## Why This Matters
 
-70%+ of India's retail is unorganized — kirana stores, chai stalls, street food vendors. These businesses:
-- Handle high footfall with minimal staff
-- Operate in noisy environments with language diversity
-- Cannot afford expensive POS hardware
-- Lose revenue from slow manual order-taking
+Over 70% of India's retail happens at kirana shops, tea stalls, and neighbourhood eateries using noisy, fast-paced counter interactions across 22+ regional languages. Tapping through weighted SKUs like *Tata Salt 1kg* or *Milk Packet 500ml* during rush hours creates queues and mistakes.
 
-## Our Solution
+qordrz Voice POS makes billing **voice-first, concurrent, and resilient**:
+- **Concurrent Hot-Mic Queue:** Speak multiple items back-to-back without waiting between phrases; finalized clauses enqueue asynchronously while the mic stays live.
+- **Trilingual Support:** Hindi (`हिं` + Hinglish), English (`EN`), and Telugu (`తె` + Tenglish), including native script transliteration and regional aliases (`పాలు`/`doodh` → Milk Packet, `ఉప్పు`/`namak` → Tata Salt).
+- **Cart-Aware Edits & Checkout:** Say `"delete samosa"`, `"మిల్క్ ప్యాకెట్ తీసేయి"`, `"clear cart"`, `"bill upi"`, or `"cash"`.
+- **Zero-Key Docker Mode:** Starts and works end-to-end with **no secret keys or `.env` file** using the built-in Offline Bharat Parser + Browser Speech API + interactive phrase simulator.
 
-**Voice-first ordering** that understands Hindi and English naturally:
+---
 
-> "दो चाय और एक समोसा" → 2x Masala Chai + 1x Samosa → Bill generated → UPI QR ready
+## Architecture & 3-Tier Resilience
 
-### Key Features
+```text
+Spoken Input / Live Mic
+   ├── Tier 1 (Keys set): Deepgram Nova-3 WebSocket (ephemeral JWT + SKU keyterms)
+   │                      + Groq Llama 3.3 70B / Anthropic Claude JSON NLU
+   └── Tier 2/Fallback (No keys / quota / outage):
+       Continuous Web Speech API + Qordrz Offline Deterministic Bharat Parser (₹0 cost)
+   ▼
+PostgreSQL + Prisma (integer paise math) → Order State Machine + Dynamic UPI QR Receipt
+```
 
-- **Bilingual Voice Input** — Web Speech API with Hindi (`hi-IN`) and English (`en-IN`) support
-- **AI-Powered NLP** — Claude AI parses spoken orders into structured items, handling Hindi numbers (ek, do, teen...), fuzzy matching, and mixed-language input
-- **Touch + Voice POS** — Tap products from the grid or speak your order — both work together
-- **Instant UPI QR** — Generate UPI payment QR codes for every order
-- **Order Management** — Full order lifecycle: Pending → Confirmed → Preparing → Ready → Completed
-- **Business Analytics** — Today's revenue, order count, top products, average order value
-- **100% Browser-Based** — No app install needed, works on any smartphone with Chrome
+If external voice or LLM APIs become costly or fail, the app shows a transparent status badge and degrades automatically to **Offline Bharat Parser + Browser Speech Mode** with zero downtime.
+
+---
+
+## Quick Start (One Command — No `.env` or Secret Keys Required)
+
+```bash
+git clone https://github.com/ShivaGanesh1080-ops/voice-pos-bharat.git
+cd voice-pos-bharat
+docker compose up --build
+```
+
+Open **[http://localhost:3000](http://localhost:3000)**:
+- Fresh databases **auto-seed 24 Indian café & kirana products** automatically on startup.
+- Works immediately without API keys (shows `Cloud AI keys not set — running Offline Bharat Parser + Browser Voice Mode`).
+- Optional cloud keys (`DEEPGRAM_API_KEY`, `GROQ_API_KEY`, `ANTHROPIC_API_KEY`) can be set in `.env` (see `.env.example`) for real-time streaming WebSocket + 70B LLM parsing.
+
+### Local Development (Without Docker)
+
+```bash
+npm install
+cp .env.example .env
+# Ensure PostgreSQL is running and DATABASE_URL matches .env
+npx prisma db push
+npx tsx prisma/seed.ts
+npm run dev
+```
+
+---
+
+## Voice Examples
+
+| Language | Spoken Command | Result |
+|---|---|---|
+| Hindi / Hinglish | `"दो चाय और एक समोसा"` | `+2 Masala Chai, +1 Samosa` |
+| Telugu / Tenglish | `"రెండు పాలు ఒక ఉప్పు"` | `+2 Milk Packet 500ml, +1 Tata Salt 1kg` |
+| English + SKU Root | `"2 thums up 1 maggi"` | Matched cleanly without saying weights |
+| Cart Edit | `"delete samosa"` / `"మిల్క్ ప్యాకెట్ తీసేయి"` | Removes item safely against active cart |
+| Instant Billing | `"bill upi"` / `"cash"` | Places order & opens live UPI QR receipt |
+
+---
 
 ## Tech Stack
 
-| Layer | Technology |
-|-------|-----------|
-| Frontend | Next.js 15, React 19, TypeScript, Tailwind CSS |
-| Voice | Web Speech API (browser-native) |
-| AI/NLP | Anthropic Claude API |
-| Database | PostgreSQL + Prisma ORM |
-| Payments | UPI QR Code generation |
-| Deployment | Docker + docker-compose |
+- **Frontend:** Next.js 15, React 19, TypeScript, Tailwind CSS
+- **Voice & NLU:** Deepgram Nova-3 (ephemeral JWT WebSocket), Groq `llama-3.3-70b-versatile` / Anthropic Claude, Qordrz Offline Bharat Parser (`voice-parser.ts`), Web Speech API, WebAudio chimes
+- **Backend & DB:** Next.js Route Handlers, PostgreSQL, Prisma ORM (all money in integer paise)
+- **Containers:** Multi-stage Docker + Compose
 
-## Architecture
+## Author
 
-```
-┌─────────────────────────────────────────────┐
-│                 Browser                      │
-│  ┌──────────┐  ┌──────────┐  ┌───────────┐ │
-│  │  Voice    │  │ Product  │  │   Cart    │ │
-│  │  Input    │  │  Grid    │  │ + Receipt │ │
-│  └────┬─────┘  └──────────┘  └─────┬─────┘ │
-│       │                              │       │
-│       ▼                              ▼       │
-│  Web Speech API              /api/orders     │
-│       │                              │       │
-│       ▼                              ▼       │
-│  /api/parse-voice            PostgreSQL      │
-│       │                                      │
-│       ▼                                      │
-│  Claude AI (NLP)                             │
-└─────────────────────────────────────────────┘
-```
-
-## Quick Start
-
-### Option 1: Docker (Recommended)
-
-```bash
-# Clone the repo
-git clone https://github.com/ShivaGanesh1080-ops/voice-pos-bharat.git
-cd voice-pos-bharat
-
-# Set your Anthropic API key
-echo "ANTHROPIC_API_KEY=sk-ant-your-key-here" > .env
-
-# Start everything
-docker-compose up --build
-
-# Open http://localhost:3000
-```
-
-### Option 2: Local Development
-
-```bash
-# Clone and install
-git clone https://github.com/ShivaGanesh1080-ops/voice-pos-bharat.git
-cd voice-pos-bharat
-npm install
-
-# Set up environment
-cp .env.example .env
-# Edit .env with your DATABASE_URL and ANTHROPIC_API_KEY
-
-# Push database schema
-npx prisma db push
-
-# Seed sample products
-npx tsx prisma/seed.ts
-
-# Start dev server
-npm run dev
-
-# Open http://localhost:3000
-```
-
-## Demo
-
-### Voice ordering flow:
-1. Select language (Hindi / English)
-2. Tap the microphone button
-3. Speak your order: "दो चाय और एक समोसा"
-4. AI parses and adds items to cart
-5. Review cart → Checkout
-6. Generate UPI QR or pay cash
-
-### Merchant flow:
-1. Switch to Orders tab
-2. See incoming orders in real-time
-3. Confirm → Prepare → Ready → Complete
-4. View analytics in Stats tab
-
-## Product Catalog
-
-Pre-loaded with 22 items across 4 categories:
-- **Beverages**: Masala Chai, Coffee, Lassi, Buttermilk, Fresh Lime Soda
-- **Snacks**: Samosa, Vada Pav, Pav Bhaji, Bread Pakora, Aloo Tikki
-- **Main Course**: Chole Bhature, Rajma Chawal, Dal Makhani, Biryani, Thali
-- **Desserts**: Gulab Jamun, Rasgulla, Kulfi, Jalebi
-
-## Hindi Voice Commands Examples
-
-| You say | AI understands |
-|---------|---------------|
-| "दो चाय" | 2x Masala Chai |
-| "एक समोसा और एक कॉफी" | 1x Samosa + 1x Black Coffee |
-| "तीन वड़ा पाव" | 3x Vada Pav |
-| "पांच गुलाब जामुन" | 5x Gulab Jamun |
-| "two chai and one samosa" | 2x Masala Chai + 1x Samosa |
-
-## Money Handling
-
-All monetary values stored as **integer paise** (1 rupee = 100 paise) to avoid floating-point errors. Display formatted as ₹XX.
-
-## About qordrz
-
-qordrz is a Commerce OS for physical businesses. Voice POS is one module in a larger platform that includes:
-- QR-based digital ordering
-- Online payments (Razorpay)
-- Inventory management
-- Customer management
-- Business analytics
-- Multi-staff support
-
-**Production**: [qordrz.me](https://qordrz.me)
-
-## Team
-
-Built by **Shiva Ganesh** — full-stack developer, building qordrz as a solo founder.
-
-## License
-
-MIT
+Built by **Akku Shiva Ganesh** — Solo founder building **[qordrz.me](https://qordrz.me)**.
