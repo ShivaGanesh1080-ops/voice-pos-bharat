@@ -44,8 +44,20 @@ docker compose up --build
 
 Open **[http://localhost:3000](http://localhost:3000)**:
 - Fresh databases **auto-seed 24 Indian café & kirana products** automatically on startup.
-- Works immediately without API keys (shows `Cloud AI keys not set — running Offline Bharat Parser + Browser Voice Mode`).
-- Optional cloud keys (`DEEPGRAM_API_KEY`, `GROQ_API_KEY`, `ANTHROPIC_API_KEY`) can be set in `.env` (see `.env.example`) for real-time streaming WebSocket + 70B LLM parsing.
+- Works immediately without API keys (shows `Cloud AI keys not set — running Offline Bharat Parser + Browser Voice Mode`, while still speaking Telugu/Hindi/English confirmations via `/api/tts` + WebAudio chimes).
+- Optional cloud keys (`DEEPGRAM_API_KEY`, `GROQ_API_KEY`, `ANTHROPIC_API_KEY`) can be set in `.env` (see `.env.example`) for real-time streaming WebSocket + LLM parsing.
+
+### Environment Variables & API Keys
+
+All variables are defined with placeholders in [`.env.example`](.env.example). **None of the AI keys are required to start or test the app with `docker compose up`.**
+
+| Variable | Required | Default / Behavior When Unset | Purpose |
+|---|---|---|---|
+| `DATABASE_URL` | Docker auto-sets | Set automatically in `docker-compose.yml` (`postgresql://postgres:postgres@db:5432/voicepos?schema=public`) | PostgreSQL connection string for Prisma |
+| `DEEPGRAM_API_KEY` | No (Optional) | Degrades cleanly to Browser Web Speech API | Mints 30s ephemeral JWT for real-time Deepgram Nova-3 WebSocket STT |
+| `GROQ_API_KEY` | No (Optional) | Falls back to Offline Bharat Parser (`voice-parser.ts`) | Llama 3.3 70B JSON NLU for noisy/complex utterances |
+| `ANTHROPIC_API_KEY` | No (Optional) | Falls back to Offline Bharat Parser (`voice-parser.ts`) | Optional secondary NLU provider (`claude-sonnet-4-20250514`) |
+| `NEXT_PUBLIC_APP_NAME` | No | `"qordrz Voice POS"` | Header / storefront display name |
 
 ### Local Development (Without Docker)
 

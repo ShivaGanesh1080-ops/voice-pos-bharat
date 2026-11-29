@@ -95,7 +95,7 @@
       <div class="num">Our Solution</div>
       <div class="card-title">Speak items concurrently, edit live, generate GST bill &amp; UPI QR hands-free</div>
       <p class="card-body">
-        qordrz Voice POS replaces multi-tap POS entry with a continuous voice pipeline: cashiers speak back-to-back in Hindi, Telugu, or English, remove or update items mid-order ("delete milk packet" / "తీసేయి"), trigger discounts or UPI/Cash checkout by voice, and generate instant UPI QR receipts in milliseconds.
+        qordrz Voice POS replaces multi-tap POS entry with a continuous voice pipeline: cashiers speak back-to-back in Hindi, Telugu, or English, remove or adjust items mid-order ("delete milk packet" / "తీసేయి"), trigger Cash or UPI checkout by voice, hear Telugu/Hindi/English audio confirmation, and generate 5% GST + instant UPI QR receipts.
       </p>
     </div>
   </div>
@@ -120,8 +120,8 @@
       <p class="card-body">Active cart items are checked deterministically before additions so "delete samosa" or "మిల్క్ ప్యాకెట్ తీసేయి" never adds duplicates.</p>
     </div>
     <div class="card">
-      <div class="card-title">Non-Blocking Tactile Audio</div>
-      <p class="card-body">55ms WebAudio chimes confirm rapid item edits without pausing speech, with instant voice barge-in on totals and checkout.</p>
+      <div class="card-title">Non-Blocking Tactile &amp; Voice Audio</div>
+      <p class="card-body">55ms WebAudio chimes confirm rapid item edits without pausing the mic, paired with neural Telugu/Hindi/English speech confirmations (<code>/api/tts</code> + phonetic OS fallback) on mic start and checkout.</p>
     </div>
   </div>
   <div class="footer"><span>qordrz Voice POS — Live Architecture</span><span>3 / 9</span></div>
@@ -166,18 +166,18 @@
       <p class="card-body"><strong>Deepgram Nova-3 WebSocket</strong> (via 30s ephemeral JWT + SKU keyterm boosting) + <strong>Groq Llama 3.3 70B</strong> (or Anthropic Claude) for noisy multi-clause NLU.</p>
     </div>
     <div class="card">
-      <div class="card-title">Tier 2 · Automatic Local Parser Fallback</div>
-      <p class="card-body"><strong>Zero-API-Cost Bharat Parser</strong> (<code>voice-parser.ts</code>) resolves exact SKUs, Hindi/Telugu scripts &amp; transliterations, quantities, deletions, and commands in &lt;2ms on-server/client.</p>
+      <div class="card-title">Tier 2 · Zero-Key Local Voice &amp; TTS Fallback</div>
+      <p class="card-body"><strong>Zero-API-Cost Bharat Parser</strong> (<code>voice-parser.ts</code>) resolves SKUs, Hindi/Telugu scripts &amp; transliterations, quantities, and deletions in &lt;2ms, while <code>/api/tts</code> &amp; phonetic OS synthesis speak Telugu/Hindi aloud.</p>
     </div>
     <div class="card">
       <div class="card-title">What If Models Get Costly or Go Down?</div>
       <p class="card-body">If Deepgram, Groq, or Claude quota runs out, gets expensive, or returns 5xx, the UI automatically drops to <strong>Browser SpeechRecognition + Offline Bharat Parser</strong> at ₹0 marginal AI cost — billing never stops.</p>
     </div>
   </div>
-  <div class="arch-box" style="margin-top:20px;">Spoken Audio/Text &rarr; Tier 1: Deepgram Nova-3 + Groq Llama 3.3 70B (&lt;400ms)
+  <div class="arch-box" style="margin-top:20px;">Spoken Audio/Text &rarr; Tier 1: Deepgram Nova-3 WebSocket + Groq / Claude NLU (when API keys set)
                      │ (on timeout / cost limit / missing keys)
                      ▼
-                 Tier 2: Web Speech API + Qordrz Deterministic Bharat Parser (₹0 cost, works offline/Docker key-free!)
+                 Tier 2: Web Speech API + Qordrz Bharat Parser + /api/tts (₹0 cost, works key-free in Docker)
                      │
                      ▼
                  PostgreSQL Order (integer paise GST) &rarr; Instant Dynamic UPI QR Receipt</div>
@@ -247,8 +247,8 @@
   <h2>How we reach first shopkeepers and scale across Bharat</h2>
   <div class="grid-3">
     <div class="card">
-      <div class="card-title">Phase 1 · Live Beta Inside Qordrz (Week 1–4)</div>
-      <p class="card-body">Deploy behind Qordrz's per-shop <code>voice-pos</code> Admin beta flag on live pilot shops (<strong>qordrz.me</strong>, starting with Ganeshcafe in Warangal/Telangana) to gather real counter accuracy telemetry.</p>
+      <div class="card-title">Phase 1 · Pilot Rollout via Qordrz Beta (Week 1–4)</div>
+      <p class="card-body">Built this standalone open-source prototype during Round 2 and integrated its core parser, streaming, and TTS engine behind the per-shop <code>voice-pos</code> beta flag on <strong>qordrz.me</strong> to test with early local eateries.</p>
     </div>
     <div class="card">
       <div class="card-title">Phase 2 · Hyperlocal Kirana &amp; Campus Clusters (Month 2–4)</div>
